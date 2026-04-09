@@ -55,10 +55,15 @@ def login_linkedin(page):
 
 
 def is_logged_in(page) -> bool:
-    """Check if session is still valid by navigating to /feed/."""
+    """Check if session is still valid by inspecting the current URL (no navigation)."""
     try:
-        page.goto("https://www.linkedin.com/feed/", timeout=15_000)
-        return "/authwall" not in page.url and "/login" not in page.url
+        url = page.url
+        return (
+            "linkedin.com" in url
+            and "/authwall" not in url
+            and "/login" not in url
+            and "/checkpoint" not in url
+        )
     except Exception:
         return False
 

@@ -23,19 +23,22 @@ with tab_login:
 
     with col1:
         if st.button("Login LinkedIn", use_container_width=True):
-            with st.spinner("Abrindo navegador — faca login manualmente..."):
-                try:
-                    pw, context, page = open_session()
-                    login_linkedin(page)
-                    st.session_state["pw"] = pw
-                    st.session_state["context"] = context
-                    st.session_state["page"] = page
-                    st.session_state["logged_in"] = True
-                    st.success("Login realizado com sucesso!")
-                except RuntimeError as e:
-                    st.error(str(e))
-                except Exception as e:
-                    st.error(f"Erro ao abrir navegador: {e}")
+            if st.session_state.get("logged_in") and "page" in st.session_state:
+                st.info("Sessao ja ativa. Use 'Verificar sessao' para confirmar.")
+            else:
+                with st.spinner("Abrindo navegador — faca login manualmente..."):
+                    try:
+                        pw, context, page = open_session()
+                        login_linkedin(page)
+                        st.session_state["pw"] = pw
+                        st.session_state["context"] = context
+                        st.session_state["page"] = page
+                        st.session_state["logged_in"] = True
+                        st.success("Login realizado com sucesso!")
+                    except RuntimeError as e:
+                        st.error(str(e))
+                    except Exception as e:
+                        st.error(f"Erro ao abrir navegador: {e}")
 
         if st.button("Verificar sessao", use_container_width=True):
             if "page" in st.session_state:
