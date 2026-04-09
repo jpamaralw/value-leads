@@ -1,10 +1,4 @@
 """LinkedIn session management — Playwright sync_api only."""
-# CRITICAL: Windows 10 + Python 3.13 deadlock fix — must be BEFORE any asyncio imports
-import sys
-if sys.platform == "win32":
-    import asyncio
-    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 import pathlib
 import random
