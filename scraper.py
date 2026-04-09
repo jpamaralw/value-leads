@@ -1,7 +1,9 @@
 """LinkedIn session management — Playwright sync_api only."""
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+import asyncio
 import pathlib
 import random
+import sys
 import time
 
 BROWSER_PROFILE = str(pathlib.Path(__file__).parent / "browser_profile")
@@ -9,6 +11,10 @@ BROWSER_PROFILE = str(pathlib.Path(__file__).parent / "browser_profile")
 
 def open_session():
     """Open a persistent Chromium session. Returns (playwright, context, page)."""
+    # Streamlit sets SelectorEventLoopPolicy on Windows, which breaks Playwright's
+    # subprocess creation. Force ProactorEventLoop here before Playwright starts.
+    if sys.platform == "win32":
+        asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
     pw = sync_playwright().start()
     context = pw.chromium.launch_persistent_context(
         user_data_dir=BROWSER_PROFILE,
