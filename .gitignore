@@ -1,0 +1,15 @@
+# PII / session data — never commit
+browser_profile/
+leads.db
+leads.xlsx
+
+# Python environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# OS artifacts
+.DS_Store
+Thumbs.db
