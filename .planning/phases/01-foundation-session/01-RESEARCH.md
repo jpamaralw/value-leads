@@ -455,17 +455,19 @@ Thumbs.db
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Is Chromium already installed?**
    - What we know: Playwright 1.58.0 is installed in venv; prior sessions used Playwright
    - What's unclear: Whether `playwright install chromium` was run on this machine
    - Recommendation: Task plan should include `playwright install chromium --dry-run` as a verification step in Wave 0, or a check in scraper.py startup
+   - **RESOLVED** — Plan 01-03 Task 1 runs `playwright install chromium` as first step before any browser call.
 
 2. **Should `browser_profile/` use absolute path or relative path?**
    - What we know: CONCERNS.md flags that relative paths on Windows can cause issues if the working directory differs
    - What's unclear: Where the user always runs `streamlit run app.py` from
    - Recommendation: Use `pathlib.Path(__file__).parent / "browser_profile"` — always resolves relative to `scraper.py`, not the shell cwd
+   - **RESOLVED** — All plans use `pathlib.Path(__file__).parent / 'browser_profile'` to avoid cwd-dependent failures on Windows.
 
 ---
 
