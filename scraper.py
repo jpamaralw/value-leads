@@ -1,0 +1,76 @@
+"""LinkedIn session management — Playwright sync_api only."""
+# CRITICAL: Windows 10 + Python 3.13 deadlock fix — must be BEFORE any asyncio imports
+import sys
+if sys.platform == "win32":
+    import asyncio
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+import pathlib
+import random
+import time
+
+BROWSER_PROFILE = str(pathlib.Path(__file__).parent / "browser_profile")
+
+
+def open_session():
+    """Open a persistent Chromium session. Returns (playwright, context, page)."""
+    pw = sync_playwright().start()
+    context = pw.chromium.launch_persistent_context(
+        user_data_dir=BROWSER_PROFILE,
+        headless=False,
+        args=["--disable-blink-features=AutomationControlled"],
+    )
+    context.add_init_script(
+        "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
+    )
+    page = context.pages[0] if context.pages else context.new_page()
+    return pw, context, page
+
+
+def close_session(pw, context):
+    """Close browser context and stop Playwright."""
+    try:
+        context.close()
+    except Exception:
+        pass
+    try:
+        pw.stop()
+    except Exception:
+        pass
+
+
+def login_linkedin(page):
+    """Navigate to LinkedIn login. Blocks until user lands on /feed/ (manual login).
+
+    Raises RuntimeError if login takes longer than 2 minutes.
+    """
+    page.goto("https://www.linkedin.com/login", timeout=30_000)
+    try:
+        page.wait_for_url("**/feed/**", timeout=120_000)
+    except PlaywrightTimeout:
+        raise RuntimeError(
+            "Login demorou mais de 2 minutos — tente novamente."
+        )
+
+
+def is_logged_in(page) -> bool:
+    """Check if session is still valid by navigating to /feed/."""
+    try:
+        page.goto("https://www.linkedin.com/feed/", timeout=15_000)
+        return "/authwall" not in page.url and "/login" not in page.url
+    except Exception:
+        return False
+
+
+def check_authwall(page):
+    """Raise clear error if LinkedIn redirected to authwall (session expired)."""
+    if "/authwall" in page.url:
+        raise RuntimeError(
+            "Sessao LinkedIn expirada — faca login novamente na aba Login."
+        )
+
+
+def anti_ban_delay():
+    """Jittered delay between requests — never fixed."""
+    time.sleep(random.uniform(3.5, 6.5))
