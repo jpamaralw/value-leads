@@ -12,7 +12,7 @@ Four phases deliver a working LinkedIn lead scraper from a blank project to a fu
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Session** - Gitignore, DB schema, anti-ban setup, and persistent LinkedIn browser session
+- [x] **Phase 1: Foundation & Session** - Gitignore, DB schema, anti-ban setup, and persistent LinkedIn browser session (completed 2026-04-09)
 - [ ] **Phase 2: Decisores Scraper & UI** - Profile scraper end-to-end with Streamlit decisores tab
 - [ ] **Phase 3: Excel Export** - Incremental VALUE-formatted Excel with export tab
 - [ ] **Phase 4: Vagas Scraper & Full UI** - LinkedIn Jobs scraper with Stage 1 UI completing the pipeline
@@ -31,10 +31,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. `leads.db` schema exists with all required columns plus `migrate_db()` — inserting the same URL twice silently skips the duplicate and shows a count in the UI
 **Plans**: 4 plans
 Plans:
-- [ ] 01-01-PLAN.md — Gitignore & project protection
-- [ ] 01-02-PLAN.md — Database schema (database.py)
-- [ ] 01-03-PLAN.md — Scraper session management (scraper.py)
-- [ ] 01-04-PLAN.md — Streamlit Login tab UI (app.py)
+- [x] 01-01-PLAN.md — Gitignore & project protection
+- [x] 01-02-PLAN.md — Database schema (database.py)
+- [x] 01-03-PLAN.md — Scraper session management (scraper.py)
+- [x] 01-04-PLAN.md — Streamlit Login tab UI (app.py)
 
 ### Phase 2: Decisores Scraper & UI
 **Goal**: User can paste LinkedIn profile URLs, scrape all decision-maker fields, and see results in the UI — the complete end-to-end pipeline works for Stage 2
@@ -81,7 +81,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Session | 0/4 | Not started | - |
+| 1. Foundation & Session | 4/4 | Complete   | 2026-04-09 |
 | 2. Decisores Scraper & UI | 0/? | Not started | - |
 | 3. Excel Export | 0/? | Not started | - |
 | 4. Vagas Scraper & Full UI | 0/? | Not started | - |
